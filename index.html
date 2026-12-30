@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&display=swap" rel="stylesheet">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+"
+
+        <link rel="stylesheet" href="stylesheet.css">
+
+        <title>Gudang Sparepart - Packing Area</title>  
+
+    </head>
+    
+<div class="background"></div>
+    <body>
+
+        /*------ NAVBAR -----*/
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="inventory.html?login=1">Login</a></li>
+            </ul>
+        </nav>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+    
+    /*------ HEADER -----*/
+
+        <div class="Judul"><h1>PACKING AREA</h1></div>
+
+        <div class="Deskripsi"><h3><i>"Mengelola proses pengemasan dan persiapan pengiriman produk"</i></h3></div>
+    
+
+
+<a href="inventory.html" class="cari-barang">
+      <span>Cari Barang</span>
+</a>
+      
+<div class="garis"></div>
+
+<br>
+<br>
+
+
+     
+
+
+<section class="container1" id="ItemGrid">
+    <a href="inventory.html?filter=bagging machine" class="card-link">
+<div class="item-card" data-name="bagging machine">
+    <img src="img/bagging machine.png" alt="bagging machine" class="item-image">
+    <span>Bagging Machine</span>
+</div>
+</a>
+<a href="inventory.html?filter=sewing machine" class="card-link">
+<div class="item-card" data-name="sewing machine">
+    <img src="img/sewing machine.png" alt="sewing machine" class="item-image">
+    <span>Sewing Machine</span>
+</div>
+</a>
+<a href="inventory.html?filter=conveyor" class="card-link">
+<div class="item-card" data-name="conveyor">
+    <img src="img/conveyor.png" alt="conveyor" class="item-image">
+    <span>Conveyor</span>
+</div>
+</a>
+<a href="inventory.html?filter=robotic" class="card-link">
+<div class="item-card" data-name="robotic">
+    <img src="img/robotic.png" alt="robotic" class="item-image">
+    <span>Robotic</span>
+</div>
+</a>
+<a href="inventory.html?filter=weight scale" class="card-link">
+<div class="item-card" data-name="weight scale">
+    <img src="img/weight scale.png" alt="weight scale" class="item-image">
+    <span>Weight Scale</span>
+</div>
+<a href="inventory.html?filter=bearing" class="card-link">
+<div class="item-card" data-name="bearing">
+    <img src="img/bearing.png" alt="bearing" class="item-image">
+    <span>Bearing</span>
+</div>
+</a>
+<a href="inventory.html?filter=baut" class="card-link">
+<div class="item-card" data-name="baut">
+    <img src="img/baut.png" alt="baut" class="item-image">
+    <span>Baut</span>
+</div>
+</a>
+<a href="inventory.html?filter=lubricant" class="card-link">
+<div class="item-card" data-name="lubricant">
+    <img src="img/lubricant.png" alt="lubricant" class="item-image">
+    <span>Lubricant/Oil</span>
+</div>
+</a>
+<a href="inventory.html?filter=pneumatic" class="card-link">
+<div class="item-card" data-name="pneumatic">
+    <img src="img/pneumatic.png" alt="pneumatic" class="item-image">
+    <span>Pneumatic</span>
+</div>
+</a>
+<a href="inventory.html?filter=consumable" class="card-link">
+<div class="item-card" data-name="consumables">
+    <img src="img/consumables.png" alt="consumables" class="item-image">
+    <span>Consumable</span>
+</div>
+</a>
+
+
+
+
+
+
+
+
+
+</section>
+
+
+
+
+<script>
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+}
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+
+
+
+    </body>
+
+
+
+
+
+
+
+
+
+
+</html>

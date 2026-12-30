@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&display=swap" rel="stylesheet">
+
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
+"
+
+        <link rel="stylesheet" href="inventory.css">
+
+        <title>Inventory</title>
+
+    </head>
+
+
+<div id="popupTambah">
+  <form id="formTambah">
+    <h3>Tambah Barang</h3>
+    <input id="fSku" placeholder="Nomor SKU" required>
+    <input id="fNama" placeholder="Nama Barang" required>
+    <input id="fTags" placeholder="Tags, pisahkan koma: conveyor, bearing" required>
+    <input id="fGambar" type="file" accept="image/*" required>
+    <button type="submit">Simpan</button>
+    <button type="button" id="batalTambah">Batal</button>
+  </form>
+</div>
+
+    <div class="background"></div>
+    <body>
+
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+        <nav class="sidebar" id="sidebar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="inventory.html">Inventory</a></li>
+                <li><a href="inventory.html?login=1">Login</a></li>
+            </ul>
+        </nav>
+
+<div class="overlay" id="overlay" onclick="toggleMenu()"></div>
+
+
+<div class="Judul"><h1>INVENTORY</h1></div>
+
+<br>
+
+<div class="pencarian"><h4>Cari Barang:</h4>
+<input type="text" id="searchInput" placeholder="Cari barang...">
+<button type="button" id="tombolCari">Cari</button>
+</div>
+
+<div class="tambah-barang">
+  <button type="button" id="tombolTambahbarang">+ Tambahkan Barang</button>
+  <button type="button" id="tombolHapusbarang">~ Hapus Barang</button>
+</div>
+<br>
+
+<div class="tags">
+<span class="tag aktif" data-filter="semua">Semua</span>
+<span class="tag" data-filter="Bagging Machine">Bagging Machine</span>
+<span class="tag" data-filter="Robotic">Robotic</span>
+<span class="tag" data-filter="sewing machine">Sewing Machine</span>
+<span class="tag" data-filter="conveyor">Conveyor</span>
+<span class="tag" data-filter="weight scale">Weight Scale</span>
+<span class="tag" data-filter="pneumatic">Pneumatic</span>
+<span class="tag" data-filter="baut">Baut</span>
+<span class="tag" data-filter="consumable">Consumable</span>
+<span class="tag" data-filter="lubricant">Lubricant</span>
+<span class="tag" data-filter="bearing">Bearing</span>
+</div>
+
+<div class="garis"></div>
+
+<br>
+
+<div class="table-wrap">
+<table>
+<thead>
+    <tr><th>No.SKU</th><th>Nama Barang</th><th>Tags</th><th>IMG</th></tr>
+</thead>
+<tbody></tbody>
+</table>
+</div>
+
+<div id="popup">
+  <img id="popupImg" src="" alt="Foto barang">
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+  </script>
+  <script>
+const db = window.supabase.createClient(
+  "https://agmydjgmgxwnijilhglh.supabase.co",
+  "sb_publishable_V-eZ01cg9cA_KouDJJJlyg_1GPCscH1"
+);
+
+async function muatBarang() {
+  const { data, error } = await db.from("barang").select("*").order("dibuat");
+  if (error) {
+    alert("Gagal memuat: " + error.message);
+    return;
+  }
+  daftarBarang = data;
+  tampilkanBarang();
+}
+muatBarang();
+
+    <!--NAVBAR-->
+
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+    document.getElementById("overlay").classList.toggle("show");
+}
+
+<!--PENCARIAN-->
+
+const input = document.getElementById("searchInput");
+const tombol = document.getElementById("tombolCari");
+const tags = document.querySelectorAll(".tag");
+let tagAktif = "Semua";
+
+<!--POPUP TAMBAH BARANG-->
+
+function saring() {
+  const kata = input.value.toLowerCase();
+  const hashtag = "#" + tagAktif.toLowerCase().replaceAll(" ", "");
+  document.querySelectorAll("tbody tr").forEach(baris => {
+    const cocokKata = baris.textContent.toLowerCase().includes(kata);
+    const cocokTag = tagAktif === "Semua" ||
+      baris.querySelector(".isi-tag").textContent.split(" ").includes(hashtag);
+    baris.style.display = cocokKata && cocokTag ? "" : "none";
+  });
+    let pesan = document.getElementById("kosong");
+  if (!pesan) {
+    pesan = document.createElement("p");
+    pesan.id = "kosong";
+    pesan.textContent = "Barang tidak ditemukan";
+    pesan.style = "color:white; text-align:center; padding:20px; font-weight:bold";
+    document.querySelector(".table-wrap").append(pesan);
+  }
+  const ada = [...document.querySelectorAll("tbody tr")].some(b => b.style.display !== "none");
+  pesan.style.display = ada ? "none" : "block";
+}
+
+let daftarBarang = [];
+
+function tampilkanBarang() {
+  const isi = document.querySelector("tbody");
+  isi.innerHTML = "";
+  daftarBarang.forEach(b => {
+    const baris = isi.insertRow();
+    baris.insertCell().textContent = b.sku;
+    baris.insertCell().textContent = b.nama;
+    const selTag = baris.insertCell();
+    selTag.className = "isi-tag";
+    selTag.textContent = b.tags;
+    const lihat = document.createElement("button");
+    lihat.className = "lihat";
+    lihat.textContent = "Lihat Gambar";
+    lihat.dataset.img = b.gambar;
+    baris.insertCell().append(lihat);
+  });
+  saring();
+}
+
+input.addEventListener("input", saring);
+tombol.addEventListener("click", saring);
+tags.forEach(tag => tag.addEventListener("click", () => {
+  tags.forEach(t => t.classList.remove("aktif"));
+  tag.classList.add("aktif");
+  tagAktif = tag.textContent.trim();
+  saring();
+}));
+
+const popup = document.getElementById("popup");
+document.addEventListener("click", e => {
+  if (e.target.classList.contains("lihat")) {
+    document.getElementById("popupImg").src = e.target.dataset.img;
+    popup.classList.add("tampil");
+  }
+});
+popup.addEventListener("click", () => popup.classList.remove("tampil"));
+
+tampilkanBarang();
+
+const kategori = new URLSearchParams(location.search).get("filter");
+if (kategori) {
+  const rapi = t => t.toLowerCase().replaceAll(" ", "");
+  const cocok = [...tags].find(t => rapi(t.dataset.filter) === rapi(kategori));
+  if (cocok) cocok.click();
+}
+
+const popupTambah = document.getElementById("popupTambah");
+const formTambah = document.getElementById("formTambah");
+document.getElementById("tombolTambahbarang").onclick = () => popupTambah.classList.add("tampil");
+document.getElementById("batalTambah").onclick = () => popupTambah.classList.remove("tampil");
+function kecilkanGambar(file) {
+  return new Promise((ok, gagal) => {
+    const img = new Image();
+    img.onload = () => {
+      const skala = Math.min(1, 600 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = img.width * skala;
+      c.height = img.height * skala;
+      const g = c.getContext("2d");
+      g.fillStyle = "white";
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(img, 0, 0, c.width, c.height);
+      ok(c.toDataURL("image/jpeg", 0.7));
+    };
+    img.onerror = gagal;
+    img.src = URL.createObjectURL(file);
+  });
+}
+
+formTambah.addEventListener("submit", async e => {
+  e.preventDefault();
+  const { error } = await db.from("barang").insert({
+    sku: fSku.value.trim(),
+    nama: fNama.value.trim(),
+    tags: fTags.value.split(",").map(t => t.replace(/[#\s]/g, "").toLowerCase()).filter(t => t).map(t => "#" + t).join(" "),
+    gambar: await kecilkanGambar(fGambar.files[0])
+  });
+  if (error) {
+    peringatan(error.code === "23505" ? "SKU sudah ada" : "Gagal menyimpan: " + error.message);
+    return;
+  }
+  formTambah.reset();
+  popupTambah.classList.remove("tampil");
+  muatBarang();
+});
+    
+
+function peringatan(pesan) {
+  const latar = document.createElement("div");
+  latar.id = "peringatan";
+  latar.innerHTML = '<div><h3>⚠️ Perhatian</h3><p></p><button type="button">OK</button></div>';
+  latar.querySelector("p").textContent = pesan;
+  latar.querySelector("button").onclick = () => latar.remove();
+  document.body.append(latar);
+}
+
+const tombolLogin = [...document.querySelectorAll("#sidebar a")]
+  .find(a => a.textContent.trim() === "Login");
+
+const popupLogin = document.createElement("div");
+popupLogin.id = "popupLogin";
+popupLogin.innerHTML = '<form><h3>Login</h3><input type="email" placeholder="Email" required><input type="password" placeholder="Password" required><button type="submit">Masuk</button><button type="button">Batal</button></form>';
+document.body.append(popupLogin);
+
+const formLogin = popupLogin.querySelector("form");
+const [isiEmail, isiSandi] = formLogin.querySelectorAll("input");
+formLogin.querySelector('[type="button"]').onclick = () => popupLogin.classList.remove("tampil");
+
+formLogin.addEventListener("submit", async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: isiEmail.value.trim(), password: isiSandi.value });
+  if (error) {
+    peringatan("Login gagal: " + error.message);
+    return;
+  }
+  formLogin.reset();
+  popupLogin.classList.remove("tampil");
+});
+
+db.auth.onAuthStateChange((peristiwa, sesi) => {
+  tombolLogin.textContent = sesi ? "Logout" : "Login";
+  tombolLogin.onclick = () => sesi ? db.auth.signOut() : popupLogin.classList.add("tampil");
+  ["tombolHapusbarang"].forEach(id =>
+    document.getElementById(id).style.display = sesi ? "" : "none");
+});
+
+if (new URLSearchParams(location.search).get("login")) {
+  db.auth.getSession().then(({ data }) => {
+    if (!data.session) popupLogin.classList.add("tampil");
+  });
+}
+</script>
+
+<script>
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js");
+    });
+  }
+</script>
+
+
+
+    </body>
+
+
+
+</html>

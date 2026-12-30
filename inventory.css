@@ -1,0 +1,392 @@
+body {
+
+/* -------- FONT ---- */
+
+font-family: 'Google Sans Code', monospace;
+font-optical-sizing: auto;
+font-style: normal;
+font-weight: 800;
+min-height: 100vh;
+font-variation-settings: 'MONO' 1;
+}
+
+
+/* -------- BACKGROUND ---- */
+.background {
+position:fixed;
+inset: 0;
+z-index: -1;
+background-image: url(img/background.jpeg);
+background-image: linear-gradient(to bottom, rgba(0, 0, 0, 1), rgba(0, 0, 0, 0) 40%), url(img/background.jpeg);
+background-size: cover;
+background-position: center;
+background-repeat: no-repeat;
+filter: blur(2px);
+
+}
+
+
+.menu-btn {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    font-size: 24px;
+    background: transparent;
+    color: #fff;
+    border-radius: 6px;
+    border: none;
+    padding: 8px 12px;
+    z-index: 1001;
+}
+
+.sidebar {
+    position: fixed;
+    padding-top: 30px;
+    left: -250px;
+    width: 250px;
+    height: 100%;
+    background: linear-gradient(to bottom,#000 30%,transparent);
+    transition: left 0.3s;
+    z-index: 1000;
+}
+
+.sidebar.open {
+    left: 0;
+}
+
+.sidebar a {
+    display: block;
+    padding: 14px 20px;
+    color: #fff;
+    text-decoration: none;
+}
+
+.overlay {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    display: none;
+    inset: 0;
+}
+.overlay.show {
+    display: block;
+}
+
+
+.Judul h1{
+    text-align: center;
+    margin-top: 30px;
+    font-size: 24px;
+    justify-content: center;
+    color:rgb(255, 255, 255);
+    line-height: 1.2;
+}
+
+.pencarian {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-left: 30px;
+}
+
+.pencarian h4 {
+    color: #fff;
+    margin: 0;
+
+}
+
+.pencarian input {
+width: 250px;
+padding: 12px 18px;
+font-size: 15px;
+color: #ffffff;
+background: rgba(0, 0, 0, 0.55);
+border: 1px solid white;
+border-radius: 25px;
+outline: none;
+transition: 0.3;
+
+}
+
+.pencarian input::placeholder {
+color: #aeaeae;
+
+}
+
+.pencarian input:focus {
+border-color: #f59e0b;
+box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+
+}
+.pencarian button {
+    padding: 12px 26px;
+    font-size: 15px;
+    font-weight: bold;
+    background: transparent;
+    color: #ffffff;
+    border: 1px solid white;
+    border-radius: 25px;
+    transition: 0.3;
+    cursor: pointer;
+}
+
+.pencarian button:hover {
+    background: #ffffff;
+    color: #111;
+    transform: translateY(-2px);
+
+
+}
+
+.pencarian button:active {
+    transform: translateY(0);
+}
+
+.tambah-barang {
+  display: flex;
+  justify-content: flex-end;   /* tombol ke kanan */
+  padding: 0 16px;
+}
+
+.tambah-barang button {
+  padding: 12px 26px;
+  font-size: 15px;
+  font-weight: bold;
+  color: #ffffff;
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 25px;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.tambah-barang button:hover {
+
+background: #ffffff;
+    color: #111;
+  transform: translateY(-2px);
+
+}
+
+.tambah-barang button:active {
+  transform: translateY(0);
+}
+
+.tags {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: auto;
+    gap: 8px;
+    padding: 8px;
+
+}
+
+.tag {
+    flex-shrink: 0;
+    white-space: nowrap;
+    border: 1px solid white;
+    color: white;
+    border-radius: 999px;
+    padding: 6px 14px;
+    font-size: 14px;
+    cursor: pointer;
+
+}
+
+.tag:hover {
+    background: white;
+    color: black;
+
+}
+.tag.aktif {
+  background: white !important;
+  color: black !important;
+}
+
+.garis {
+    border: 1px solid rgb(255, 255, 255);
+    width: 100%;
+    margin: 10px auto;
+}
+
+.tabel-wrap {
+  margin: 16px;
+  overflow: auto;
+  background: rgba(158, 157, 157, 0.75);
+  border: 1px solid white;
+  border-radius: 12px;
+}
+.tabel-wrap table { width: 100%; border-collapse: collapse; color: white; }
+.tabel-wrap th, .tabel-wrap td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.tabel-wrap th { background: #6b6b6b; }
+
+table {
+  display: block;
+  width: fit-content;      /* lebar ikut isi teks */
+  max-width: calc(100% - 32px);
+  overflow-x: auto;        /* bisa digeser di HP */
+  margin: 16px;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid rgb(255, 255, 255);  /* garis pemisah */
+  background: rgba(0, 0, 0, 0.65);             /* hitam transparan */
+  color: white !important;
+  padding: 10px 16px;      /* jarak teks ke garis */
+  text-align: left;
+  white-space: nowrap;     /* teks tidak terpotong baris */
+}
+
+th {
+  background: rgba(0, 0, 0, 0.5);
+  text-align: center;
+}
+
+#popup {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 600px) {
+  .tambah-barang {
+    margin-top: 30px;
+    display: flex;       
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 16px;
+  }
+
+  .tambah-barang button {
+    padding: 8px 14px;      /* ukuran tombol */
+    font-size: 12px;        /* ukuran teks */
+  }
+}
+
+#popup.tampil { display: flex; }
+#popupImg { max-width: 90%; max-height: 80vh; border-radius: 12px; }
+
+@media (max-width: 600px) {
+  /* pencarian dan tombol sejajar */
+  .pencarian { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 16px; }
+  .pencarian h4 { width: 100%; margin: 0; }
+  .pencarian input { flex: 1; min-width: 0; width: auto; margin: 0; box-sizing: border-box; }
+  .pencarian button { width: auto; margin: 0; padding: 10px 18px; }
+
+  /* tabel jadi kartu */
+  table { width: auto; max-width: none; }
+  table, tbody, tr, td { display: block; }
+  thead, table tr:has(th) { display: none; }
+
+  .lihat {
+    background: white;
+    color: rgb(0, 0, 0);
+    border: 1px solid white;
+    border-radius: 999px;
+    padding: 6px 14px;
+    margin-top: 4px;
+    cursor: pointer;
+  }
+
+  tr {
+    margin-bottom: 12px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.686);
+    border-radius: 12px;
+    padding: 8px 0;
+  }
+
+  td {
+    border: none;
+    background: none;
+    white-space: normal;   /* teks panjang turun baris */
+    padding: 4px 14px;
+  }
+
+  td:nth-child(1)::before { content: "SKU: "; opacity: 1; }
+  td:nth-child(2) { font-size: 15px; font-weight: bold; }
+  td:nth-child(3) { font-size: 12px; opacity: 0.8; }
+}
+
+#popupTambah {
+  display: none; position: fixed; inset: 0; z-index: 999;
+  justify-content: center; align-items: center;
+  background: rgba(0,0,0,.6);
+  backdrop-filter: blur(6px);
+}
+#popupTambah.tampil { display: flex; }
+
+#formTambah {
+  display: flex; flex-direction: column; gap: 12px;
+  width: 85%; max-width: 360px; padding: 24px;
+  background: rgba(0,0,0,.5);
+  border: 2px solid rgba(255,255,255,.7);
+  border-radius: 25px;
+  color: white; text-align: center;
+}
+#formTambah input,
+#formTambah button {
+  padding: 12px 16px;
+  font-family: inherit;
+  color: white;
+  background: transparent;
+  border: 1px solid white;
+  border-radius: 20px;
+}
+#formTambah input::placeholder { color: #ccc; }
+#formTambah button { font-weight: bold; cursor: pointer; }
+#formTambah button:hover { background: white; color: black; }
+
+#formTambah, #formTambah * { box-sizing: border-box; }
+#formTambah input { width: 100%; min-width: 0; }
+
+#formTambah input[type="file"] {
+  padding: 6px;
+  font-size: 14px;
+}
+
+#formTambah input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-weight: bold;
+  color: black;
+  background: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+
+#peringatan {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; justify-content: center; align-items: center;
+  background: rgba(0,0,0,.6);
+}
+#peringatan > div {
+  width: 75%; max-width: 320px; padding: 20px;
+  background: #111; color: white; text-align: center;
+  border: 2px solid rgba(255,255,255,.7); border-radius: 25px;
+}
+#peringatan button {
+  padding: 10px 40px; font-family: inherit; font-weight: bold;
+  color: black; background: white;
+  border: none; border-radius: 20px;
+}
+
+#tombolLogin { display: block; margin: 10px auto; padding: 10px 24px; font-family: inherit; font-weight: bold; color: white; background: transparent; border: 1px solid white; border-radius: 20px; }
+#popupLogin { display: none; position: fixed; inset: 0; z-index: 999; justify-content: center; align-items: center; background: rgba(0,0,0,.7); }
+#popupLogin.tampil { display: flex; }
+#popupLogin form { display: flex; flex-direction: column; gap: 12px; width: 80%; max-width: 340px; padding: 24px; background: #111; color: white; text-align: center; border: 2px solid rgba(255,255,255,.7); border-radius: 25px; }
+#popupLogin input, #popupLogin button { padding: 12px 16px; font-family: inherit; color: white; background: transparent; border: 1px solid white; border-radius: 20px; }

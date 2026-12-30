@@ -1,0 +1,45 @@
+const CACHE_NAME = "gudang-sparepart-v1";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./stylesheet.css",
+  "./inventory.html",
+  "./inventory.css",
+  "./manifest.json"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
+  self.skipWaiting();
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME)
+          .map((key) => caches.delete(key))
+      )
+    )
+  );
+  self.clients.claim();
+});
+
+self.addEventListener("fetch", (event) => {
+  const url = new URL(event.request.url);
+
+  // Biarkan semua request ke Supabase dan non-GET langsung ke network
+  if (
+    event.request.method !== "GET" ||
+    url.hostname.endsWith(".supabase.co")
+  ) {
+    return;
+  }
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
+});
