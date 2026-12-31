@@ -304,8 +304,7 @@ function pasangHapus() {
     b.type = "button";
     b.className = "hapus";
     b.textContent = "Hapus";
-    b.onclick = () => konfirmasi(tr.cells[0].textContent);
-    tr.lastElementChild.append(b);
+        b.onclick = () => konfirmasi(tr.cells[0].textContent, tr.cells[1].textContent);
   });
 }
 new MutationObserver(pasangHapus).observe(isiBarang, { childList: true });
