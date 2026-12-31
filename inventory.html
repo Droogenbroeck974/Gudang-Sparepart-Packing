@@ -282,7 +282,6 @@ db.auth.onAuthStateChange((peristiwa, sesi) => {
     if (sesi) await db.auth.signOut();
     else popupLogin.classList.add("tampil");
   };
-   popupLogin.classList.add("tampil");
   ["tombolHapusbarang"].forEach(id =>
     document.getElementById(id).style.display = sesi ? "" : "none");
 });
