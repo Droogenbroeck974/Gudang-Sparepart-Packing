@@ -294,6 +294,49 @@ if (new URLSearchParams(location.search).get("login")) {
       navigator.serviceWorker.register("./sw.js");
     });
   }
+
+const isiBarang = document.querySelector("tbody");
+
+function pasangHapus() {
+  isiBarang.querySelectorAll("tr").forEach(tr => {
+    if (tr.querySelector(".hapus")) return;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "hapus";
+    b.textContent = "Hapus";
+    b.onclick = () => konfirmasi(tr.cells[0].textContent);
+    tr.lastElementChild.append(b);
+  });
+}
+new MutationObserver(pasangHapus).observe(isiBarang, { childList: true });
+pasangHapus();
+
+function konfirmasi(sku) {
+  const latar = document.createElement("div");
+  latar.id = "peringatan";
+  latar.innerHTML = '<div><h3>Hapus Barang?</h3><p></p><button type="button">Ya, hapus</button> <button type="button">Batal</button></div>';
+  latar.querySelector("p").textContent = "SKU: " + sku;
+  const [ya, batal] = latar.querySelectorAll("button");
+  batal.onclick = () => latar.remove();
+  ya.onclick = async () => {
+    latar.remove();
+    const { data, error } = await db.from("barang").delete().eq("sku", sku).select();
+    if (error || !data.length) {
+      peringatan("Gagal menghapus. Pastikan sudah login admin.");
+      return;
+    }
+    muatBarang();
+  };
+  document.body.append(latar);
+}
+
+document.getElementById("tombolHapusbarang").onclick = () =>
+  document.body.classList.toggle("mode-hapus");
+
+db.auth.onAuthStateChange((peristiwa, sesi) => {
+  if (!sesi) document.body.classList.remove("mode-hapus");
+});
+
 </script>
 
 
