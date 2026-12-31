@@ -276,7 +276,13 @@ formLogin.addEventListener("submit", async e => {
 
 db.auth.onAuthStateChange((peristiwa, sesi) => {
   tombolLogin.textContent = sesi ? "Logout" : "Login";
-  tombolLogin.onclick = () => sesi ? db.auth.signOut() : popupLogin.classList.add("tampil");
+      tombolLogin.onclick = async e => {
+    e.preventDefault();
+    toggleMenu();
+    if (sesi) await db.auth.signOut();
+    else popupLogin.classList.add("tampil");
+  };
+   popupLogin.classList.add("tampil");
   ["tombolHapusbarang"].forEach(id =>
     document.getElementById(id).style.display = sesi ? "" : "none");
 });
