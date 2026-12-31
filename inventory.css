@@ -390,3 +390,6 @@ th {
 #popupLogin.tampil { display: flex; }
 #popupLogin form { display: flex; flex-direction: column; gap: 12px; width: 80%; max-width: 340px; padding: 24px; background: #111; color: white; text-align: center; border: 2px solid rgba(255,255,255,.7); border-radius: 25px; }
 #popupLogin input, #popupLogin button { padding: 12px 16px; font-family: inherit; color: white; background: transparent; border: 1px solid white; border-radius: 20px; }
+
+.hapus { display: none; margin-left: 10px; padding: 10px 20px; font-family: inherit; color: white; background: #c0392b; border: none; border-radius: 20px; }
+body.mode-hapus .hapus { display: inline-block; }
